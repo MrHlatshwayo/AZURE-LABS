@@ -42,10 +42,11 @@ azure-client ~ ➜  az account show
 azure-client ~ ➜  az group list --query "[].name" -o tsv
 kml_rg_main-2886f0df159e4c56
 
-#Make sure to delete or clear any failed duplicates that could cause errors when 
+#Make sure to delete or clear any failed duplicates that could cause errors when trying to create a new resource.
 azure-client ~ ➜  az vm delete -g <resource-group> -n nautilus-vm --yes
 -bash: resource-group: No such file or directory
 
+#Once we are certain we wont encounter issues, we can now create the VM according to the specifications of the lab.
 azure-client ~ ✖ az vm create \                                       
   --resource-group kml_rg_main-2886f0df159e4c56 \
   --name nautilus-vm \
@@ -67,7 +68,7 @@ SSH key files '/root/.ssh/id_rsa' and '/root/.ssh/id_rsa.pub' have been generate
   "resourceGroup": "kml_rg_main-2886f0df159e4c56",
   "zones": ""
 }
-
+#Once the terminal confirms that the VM is created and running then we know the lab is complete.
 ```
 
 ## Validation Evidence
@@ -78,4 +79,4 @@ Record what was completed and any issues encountered.
 ![](Pasted%20image%2020261114161343.png)
 ## Notes
 Record lessons learned, cleanup steps, and follow-up work.
-In this lab I learned the simplicity of using the CLI to provision resources.
+In this lab I learned the simplicity of using the CLI to provision resources. Some of the azure CLI syntax was unfamiliar to me so what I did as a best practice was to write down the steps i need to take on paper and from there I could now google the correct syntax to do what i need to do.

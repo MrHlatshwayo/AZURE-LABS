@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "day-03-create-vm-using-azure-cli.md",
+                "file": "day-04-create-a-virtual-network-vnet-in-azure.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "day-03-create-vm-using-azure-cli"
+              "title": "day-04-create-a-virtual-network-vnet-in-azure"
             }
           }
         ]
@@ -191,8 +191,8 @@
   },
   "active": "a147fca71c470e8e",
   "lastOpenFiles": [
-    "day-02-create-an-azure-virtual-machine.md",
     "day-03-create-vm-using-azure-cli.md",
+    "day-02-create-an-azure-virtual-machine.md",
     "Pasted image 20261114161343.png",
     "Pasted image 20261114161303.png",
     "Screenshot 2026-11-13 132811.png",
