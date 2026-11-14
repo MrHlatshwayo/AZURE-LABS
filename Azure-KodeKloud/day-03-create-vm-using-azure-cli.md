@@ -1,7 +1,7 @@
 # Day 3: Create VM using Azure CLI
 
-- **Status:** Not started
-- **Track:** Azure KodeKloud
+- **Status:** Progress
+- **Track:** 50 days of Azure
 
 ## Objectives
 - What Azure concept or service was covered?
