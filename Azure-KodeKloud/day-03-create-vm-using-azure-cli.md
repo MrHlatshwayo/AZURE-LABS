@@ -20,14 +20,62 @@ Requirememts:
 
 ## Commands and Configuration
 ```bash
-# Record Azure CLI commands and configuration used during the lab.
+# First thing is to know details about my enviroment using the follwoing command:
+
+azure-client ~ ➜  az account show
+{
+  "environmentName": "AzureCloud",
+  "homeTenantId": "54c1a2d3-d100-453c-9636-3a109eb45552",
+  "id": "f0c3bcdd-5ce2-4fa0-8cf3-41559747512b",
+  "isDefault": true,
+  "managedByTenants": [],
+  "name": "Azure Free Labs",
+  "state": "Enabled",
+  "tenantId": "54c1a2d3-d100-453c-9636-3a109eb45552",
+  "user": {
+    "name": "6a5d6f3e-235f-48a5-aacf-2c32fa5c58ae",
+    "type": "servicePrincipal"
+  }
+}
+
+#Next step is finding out what the name of the resource group is using the command provided by the lab.
+azure-client ~ ➜  az group list --query "[].name" -o tsv
+kml_rg_main-2886f0df159e4c56
+
+#Make sure to delete or clear any failed duplicates that could cause errors when 
+azure-client ~ ➜  az vm delete -g <resource-group> -n nautilus-vm --yes
+-bash: resource-group: No such file or directory
+
+azure-client ~ ✖ az vm create \                                       
+  --resource-group kml_rg_main-2886f0df159e4c56 \
+  --name nautilus-vm \
+  --image Ubuntu2204 \
+  --size Standard_B2s \
+  --admin-username azureuser \
+  --generate-ssh-keys \
+  --storage-sku Standard_LRS \
+  --os-disk-size-gb 30
+SSH key files '/root/.ssh/id_rsa' and '/root/.ssh/id_rsa.pub' have been generated under ~/.ssh to allow SSH access to the VM. If using machines without permanent storage, back up your keys to a safe location.
+{
+  "fqdns": "",
+  "id": "/subscriptions/f0c3bcdd-5ce2-4fa0-8cf3-41559747512b/resourceGroups/kml_rg_main-2886f0df159e4c56/providers/Microsoft.Compute/virtualMachines/nautilus-vm",
+  "location": "eastus",
+  "macAddress": "00-22-48-26-0C-12",
+  "powerState": "VM running",
+  "privateIpAddress": "10.0.0.4",
+  "publicIpAddress": "20.106.248.8",
+  "resourceGroup": "kml_rg_main-2886f0df159e4c56",
+  "zones": ""
+}
+
 ```
 
 ## Validation Evidence
 Record screenshots, command output, portal checks, or other evidence here.
-
+![](Pasted%20image%2020261114161303.png)
 ## Results
 Record what was completed and any issues encountered.
-
+![](Pasted%20image%2020261114161343.png)
 ## Notes
 Record lessons learned, cleanup steps, and follow-up work.
+In this lab I learned the simplicity of using the CLI to provision resources.
